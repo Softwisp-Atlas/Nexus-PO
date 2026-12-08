@@ -8,3 +8,5 @@ coverage/
 dist/
 exports/
 .wrangler-logs/
+__pycache__/
+*.py[cod]

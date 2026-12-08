@@ -704,10 +704,11 @@ async function route(request: Request, env: Env): Promise<Response> {
       const shell = await env.ASSETS.fetch(new Request(shellUrl, request));
       if (!shell.ok) return shell;
       const html = await shell.text();
-      const clientScript = /<script\b[^>]*\bsrc=["']app\.js["'][^>]*><\/script>/i;
-      if (!clientScript.test(html)) return new Response("The document print page could not be prepared.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+      const clientScript = /<script\b[^>]*\bsrc=["'](app\.js(?:\?[^"']*)?)["'][^>]*><\/script>/i;
+      const scriptMatch = html.match(clientScript);
+      if (!scriptMatch) return new Response("The document print page could not be prepared.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
       const script = `<script>window.NEXUS_PRINT_DOCUMENT_ID=${JSON.stringify(printDocumentMatch[1])};</script>`;
-      return new Response(html.replace(clientScript, `${script}<script type="module" src="app.js"></script>`), {
+      return new Response(html.replace(clientScript, `${script}<script type="module" src="${scriptMatch[1]}"></script>`), {
         status: shell.status,
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
       });

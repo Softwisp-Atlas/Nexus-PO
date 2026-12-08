@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261208" />
 </head>
 <body>
   <div class="shell" id="app-shell">
@@ -527,7 +527,13 @@
             <label class="field"><span>GSTIN</span><input name="gstin" maxlength="15"></label>
             <label class="field"><span>IEC number</span><input name="iec" maxlength="10"></label>
             <label class="field"><span>LUT / ARN</span><input name="lut_arn" maxlength="100"></label>
+            <label class="field"><span>CEC No.</span><input name="cec_no" maxlength="100" placeholder="Central Excise / CEC reference"></label>
+            <label class="field"><span>Udyog Reg. No.</span><input name="udyog_reg_no" maxlength="100" placeholder="Udyam / Udyog registration"></label>
             <label class="field"><span>Default tax rate (%)</span><input name="default_tax_rate" type="number" min="0" max="100" step="0.01" value="18"></label>
+            <label class="field"><span>Company phone</span><input name="phone" maxlength="40" placeholder="+91 9909997045"></label>
+            <label class="field"><span>Primary email</span><input name="email_1" type="email" maxlength="160" placeholder="info-de@nexusengitech.com"></label>
+            <label class="field"><span>Secondary email</span><input name="email_2" type="email" maxlength="160" placeholder="vaibhav@nexusengitech.com"></label>
+            <label class="field"><span>Website</span><input name="website" maxlength="160" placeholder="www.nexusengitech.com"></label>
             <label class="field"><span>LUT valid from</span><input name="lut_valid_from" type="date"></label>
             <label class="field"><span>LUT valid to</span><input name="lut_valid_to" type="date"></label>
             <label class="field field-wide"><span>Origin statement wording</span><textarea name="origin_statement" rows="3" placeholder="Use {buyer} and {iec} as optional placeholders"></textarea></label>
@@ -746,7 +752,9 @@
       </div>
       <details class="form-group" open><summary>Invoice and customer</summary><div class="form-grid">
         <label class="field"><span>Invoice number</span><input name="invoiceNumber" placeholder="Auto-generated if blank" /></label><label class="field"><span>Issue date <b>*</b></span><input name="issueDate" type="date" required /></label>
-        <label class="field"><span>Customer / buyer</span><input name="buyer" list="customer-options" placeholder="Defaults to PO customer" /></label><label class="field"><span>Saved consignee</span><select id="invoice-consignee-select"><option value="">Choose saved address or enter below</option></select></label><label class="field field-wide"><span>Consignee details</span><textarea name="consignee" rows="2" placeholder="Name and address"></textarea></label>
+        <label class="field"><span>Saved consignee</span><select id="invoice-consignee-select"><option value="">Choose saved address or enter below</option></select></label>
+        <label class="field field-wide"><span>Consignee details</span><textarea name="consignee" rows="2" placeholder="Name and address"></textarea></label>
+        <label class="field field-wide"><span>Buyer (if other than consignee)</span><textarea name="buyer" rows="2" placeholder="Defaults to PO customer and address"></textarea></label>
         <label class="field"><span>Export type</span><input name="exportType" placeholder="Export / domestic / other" /></label><label class="field"><span>Trade classification</span><input name="tradeClassification" placeholder="Classification" /></label>
         <label class="field"><span>Pre-carriage details</span><input name="preCarriage" placeholder="Mode / place / receipt" /></label><label class="field"><span>Delivery terms</span><input name="deliveryTerms" placeholder="e.g. Incoterms and place" /></label>
         <label class="field"><span>Payment terms</span><input name="paymentTerms" placeholder="Payment terms" /></label><label class="field"><span>DC number</span><input name="dcNumber" placeholder="Delivery challan number" /></label>
@@ -763,17 +771,20 @@
         <label class="field"><span>Place of receipt by pre-carrier</span><input name="receiptPlace" /></label><label class="field"><span>Country of origin</span><input name="originCountry" value="INDIA" /></label>
       </div></details>
       <details class="form-group" open><summary>Goods, values and packing</summary><div class="form-grid"><div id="invoice-release-picker" class="field-wide"></div>
+        <label class="field field-wide"><span>Goods heading</span><input name="goodsHeading" placeholder="CAST, FORGED & PRECISION MACHINED COMPONENTS" /></label>
         <label class="field"><span>HS code</span><input name="hsCode" /></label><label class="field"><span>Marks and numbers / contract number</span><input name="marks" /></label>
         <label class="field"><span>Quantity</span><input name="netQuantity" type="number" min="0" step="any" placeholder="Defaults to PO quantity" /></label><label class="field"><span>Quantity unit</span><input name="quantityUnit" placeholder="Nos." value="Nos." /></label>
-        <label class="field"><span>Weight (kg)</span><input name="lineWeight" type="number" min="0" step="any" /></label><label class="field"><span>Rate (Ex-Works) <small class="currency-hint" data-currency-sign>€ EUR</small></span><input name="unitRate" type="number" min="0" step="any" /></label>
-        <label class="field"><span>Currency</span><select name="currency" data-currency-select data-default="EUR"></select></label><label class="field"><span>Amount (Ex-Works) <small class="currency-hint" data-currency-sign>€ EUR</small></span><input name="lineAmount" type="number" min="0" step="any" /></label>
+        <label class="field"><span>Weight (kg)</span><input name="lineWeight" type="number" min="0" step="any" /></label><label class="field"><span>Rate (Ex-Works) <small class="currency-hint" data-currency-sign>₹ INR</small></span><input name="unitRate" type="number" min="0" step="any" /></label>
+        <label class="field"><span>Currency</span><select name="currency" data-currency-select data-default="INR"></select></label><label class="field"><span>Amount (Ex-Works) <small class="currency-hint" data-currency-sign>₹ INR</small></span><input name="lineAmount" type="number" min="0" step="any" /></label>
         <label class="field"><span>Supply type</span><select name="supplyType"><option value="export_lut">Export under LUT</option><option value="export_igst">Export with IGST</option><option value="sez_lut">SEZ under LUT</option><option value="sez_igst">SEZ with IGST</option><option value="domestic">Domestic supply</option></select></label><label class="field"><span>GST rate (%)</span><input name="taxRate" type="number" min="0" max="100" step="0.01" value="18" /></label>
         <label class="field"><span>Customer GSTIN (domestic)</span><input name="customerGstin" maxlength="15" /></label><label class="field"><span>Place of supply state code</span><input name="placeOfSupplyState" inputmode="numeric" maxlength="2" pattern="[0-9]{2}" /></label><label class="field field-wide"><span>Tax calculation</span><output id="invoice-tax-preview">Enter invoice values to calculate tax.</output></label><label class="field"><span>Net weight (kg)</span><input name="netWeight" placeholder="Defaults to PO net weight" /></label>
         <label class="field"><span>Gross weight</span><input name="grossWeight" placeholder="Defaults to PO gross weight" /></label><label class="field"><span>Number of boxes</span><input name="boxes" type="number" min="0" step="1" placeholder="Defaults to PO boxes" /></label>
         <label class="field"><span>Box dimensions</span><input name="boxDimensions" placeholder="Defaults to PO dimensions" /></label><label class="field"><span>IGST payment status</span><input name="igstStatus" placeholder="Defaults to PO status" /></label>
         <label class="field"><span>Licence number</span><input name="licenceNumber" placeholder="Defaults to PO licence" /></label><label class="field"><span>Bank details</span><input name="bankDetails" placeholder="Defaults to PO bank details" /></label>
         <label class="field"><span>Authorised signatory</span><input name="signatory" placeholder="Defaults to PO signatory" /></label><label class="field"><span>Approval reference</span><input name="approval" placeholder="Defaults to PO approval" /></label>
-        <label class="field"><span>Amount in words</span><input name="amountWords" /></label><label class="field"><span>Declaration signatory</span><input name="declarationSignatory" placeholder="Authorised signatory" /></label>
+        <label class="field"><span>Amount in words</span><input name="amountWords" /></label><label class="field"><span>Declaration exporter name</span><input name="declarationExporterName" placeholder="Defaults to Nexus Engitech" /></label>
+        <label class="field"><span>Declaration signatory</span><input name="declarationSignatory" placeholder="Authorised signatory" /></label>
+        <label class="field field-wide"><span>Tax / LUT declaration note</span><input name="taxNote" placeholder="IGST PAID  /  EXPORT UNDER LUT (strike out whichever is not applicable)" /></label>
         <label class="field field-wide"><span>Special handling / dispatch notes</span><textarea name="dispatchNotes" rows="2" placeholder="Defaults to PO notes"></textarea></label>
       </div></details>
       <div class="dialog-foot">
@@ -954,6 +965,6 @@
       history.replaceState(null, '', `#${page}`);
     }, true);
   </script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20261208"></script>
 </body>
 </html>
